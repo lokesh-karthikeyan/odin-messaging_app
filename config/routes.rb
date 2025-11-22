@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  namespace :v1 do
+    get "accounts/sign_in"
+    get "accounts/sign_up"
+  end
   resource :session
   resources :passwords, param: :token
 
