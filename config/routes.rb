@@ -4,10 +4,6 @@ Rails.application.routes.draw do
     get "accounts/sign_up", as: :new_registration
   end
 
-  constraints UnauthenticatedConstraint.new do
-    root "v1/accounts#sign_in", as: :unauthenticated_root
-  end
-
   resource :session, only: [:create, :destroy]
   resources :passwords, param: :token
 
