@@ -1,0 +1,27 @@
+.inputContainer {
+  display: grid;
+  gap: 0.5em;
+}
+
+.inputField,
+.inputField:focus {
+  outline: none;
+  border-radius: 0.3em;
+}
+
+.inputField {
+  padding: 0.5em;
+  border: 0.2em solid var(--border-color, var(--inactive));
+}
+
+.inputField.correct {
+  --border-color: var(--correct);
+}
+
+.inputField.incorrect {
+  --border-color: var(--incorrect);
+}
+
+.validationError {
+  color: var(--incorrect);
+}
