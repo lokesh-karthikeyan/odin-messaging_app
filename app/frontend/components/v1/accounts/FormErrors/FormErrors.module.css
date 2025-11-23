@@ -1,0 +1,8 @@
+.errorListContainer {
+  color: var(--incorrect);
+}
+
+.errorList {
+  list-style: circle;
+  padding-left: 1em;
+}
