@@ -6,16 +6,28 @@ class SessionsController < ApplicationController
   end
 
   def create
-    if user = User.authenticate_by(params.permit(:email_address, :password))
+    user = User.find_by(email_address: session_params[:email_address])
+
+    if user.nil?
+      redirect_to sign_in_path,
+        inertia: { errors: { email_address: 'Account is not yet registered!' } }
+    elsif user.authenticate(session_params[:password])
       start_new_session_for user
       redirect_to after_authentication_url
     else
-      redirect_to new_session_path, alert: "Try another email address or password."
+      redirect_to sign_in_path,
+        inertia: { errors: { password: "Incorrect password." } }
     end
   end
 
   def destroy
     terminate_session
     redirect_to new_session_path, status: :see_other
+  end
+
+  private
+
+  def session_params
+    params.permit(:email_address, :password)
   end
 end
