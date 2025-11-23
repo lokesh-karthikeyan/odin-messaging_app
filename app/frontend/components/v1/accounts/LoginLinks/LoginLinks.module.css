@@ -1,0 +1,23 @@
+.btnContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  border-bottom: double 0.2em var(--inactive);
+}
+
+.btnContainer > a {
+  width: 100%;
+  text-align: center;
+  padding-block: 1em;
+  font-weight: bold;
+  transition: box-shadow 0.4s ease-in-out;
+}
+
+.active {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+.btnContainer > a:hover {
+  box-shadow: inset 0 0 0 0.1em var(--accent);
+}
