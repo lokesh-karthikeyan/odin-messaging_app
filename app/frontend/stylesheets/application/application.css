@@ -1,0 +1,48 @@
+:root {
+  --bg-primary: hsl(0, 0%, 0%);
+  --bg-secondary: hsl(252, 8%, 12%);
+  --fg-primary: hsl(0, 0%, 100%);
+  --fg-secondary: hsl(252, 3%, 38%);
+  --accent: hsl(156, 96%, 72%);
+  --inactive: grey;
+  --incorrect: red;
+  --correct: hsl(141, 74%, 79%);
+  --btn-primary: hsl(210, 100%, 56%);
+
+  --system-ui:
+    system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+
+  --fs-s: 0.875rem;
+  --fs-m: 1rem;
+  --fs-l: 1.125rem;
+  --fs-xl: 1.3125rem;
+  --fs-2xl: 1.5rem;
+  --fs-3xl: 2rem;
+  --fs-4xl: 3rem;
+}
+
+@font-face {
+  font-family: "Work-Sans";
+  src: url('../../assets/fonts/WorkSans-Regular.woff2') format('woff2'),
+    url('../../assets/fonts/WorkSans-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: "Work-Sans", var(--system-ui);
+  background: var(--bg-primary);
+  color: var(--fg-primary);
+}
+
+a {
+  color: var(--fg-primary);
+  text-decoration: none;
+}
+
+button {
+  background: transparent;
+  border: none;
+  outline: none;
+}
