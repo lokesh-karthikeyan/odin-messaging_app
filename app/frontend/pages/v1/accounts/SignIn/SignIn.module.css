@@ -1,0 +1,19 @@
+.fullPageContainer {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  place-items: center;
+}
+
+.centerContainer {
+  width: clamp(250px, 85%, 500px);
+  border: double 0.2em var(--inactive);
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  border-radius: 0.4em;
+}
+
+.formContainer {
+  padding: 1em;
+}
