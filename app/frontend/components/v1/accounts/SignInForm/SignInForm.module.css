@@ -1,0 +1,15 @@
+.form {
+  display: grid;
+  gap: 1.2em;
+  padding-block: 1em;
+}
+
+.submitBtn {
+  margin-top: 2em;
+  width: 100%;
+  background: var(--btn-primary);
+  color: var(--bg-primary);
+  font-weight: bolder;
+  border-radius: 0.4em;
+  padding-block: 1em;
+}
