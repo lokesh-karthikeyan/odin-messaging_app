@@ -4,6 +4,7 @@ import styles from './SignInForm.module.css';
 import useRoutes from "../../../../hooks/useRoutes";
 import FormErrors from "../FormErrors/FormErrors";
 import { validateEmail, validatePassword } from "../../../../utils/validators";
+import GoogleSignIn from '../GoogleSignIn/GoogleSignIn';
 
 const SignInForm = () => {
   const routes = useRoutes();
@@ -42,6 +43,12 @@ const SignInForm = () => {
           <button type='submit' className={styles.submitBtn}>Sign In</button>
         </div>
       </form>
+
+      <div className={styles.separator}>
+        <span className={styles.separatorText}>OR</span>
+      </div>
+
+      <GoogleSignIn />
     </>
   )
 }

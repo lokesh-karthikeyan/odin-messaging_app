@@ -13,3 +13,24 @@
   border-radius: 0.4em;
   padding-block: 1em;
 }
+
+.separator {
+  position: relative;
+  text-align: center;
+}
+
+.separator::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--fg-primary);
+}
+
+.separatorText {
+  position: relative;
+  background: var(--bg-primary);
+  padding-inline: 0.5em;
+  font-weight: bold;
+}
