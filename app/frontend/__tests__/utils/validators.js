@@ -1,4 +1,4 @@
-import { validateEmail, validatePassword } from "../../utils/validators";
+import { validateEmail, validatePassword, validateConfirmPassword } from "../../utils/validators";
 
 describe('validateEmail', () => {
   it('returns true for valid emails', () => {
@@ -23,5 +23,15 @@ describe('validatePassword', () => {
     expect(validatePassword('')).toBe(false);
     expect(validatePassword('12345678')).toBe(false);
     expect(validatePassword('1234@aB')).toBe(false);
+  })
+})
+
+describe('validateConfirmPassword', () => {
+  it('returns true when two passwords match', () => {
+    expect(validateConfirmPassword('12345678@Abc', '12345678@Abc')).toBe(true);
+  })
+
+  it('returns false when two passwords does not match', () => {
+    expect(validateConfirmPassword('12345678@ABc', '12345678@Abc')).toBe(false);
   })
 })
