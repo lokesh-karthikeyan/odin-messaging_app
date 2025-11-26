@@ -1,0 +1,9 @@
+.signInBtn {
+  margin-top: 1em;
+  width: 100%;
+  background: var(--btn-primary);
+  color: var(--bg-primary);
+  font-weight: bolder;
+  border-radius: 0.4em;
+  padding-block: 1em;
+}
