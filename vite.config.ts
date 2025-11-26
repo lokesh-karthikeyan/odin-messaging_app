@@ -14,10 +14,8 @@ export default mergeConfig(
     test: {
       globals: true,
       environment: 'jsdom',
-      include: [
-        'app/frontend/__tests__/**/*.{test,spec}.{js,jsx,ts,tsx}'
-      ],
-      setupFiles: 'app/frontend/__tests__/setup.js',
+      include: ["__tests__/**/*.test.{js,jsx,ts,tsx}"],
+      setupFiles: '__tests__/setup.js',
     },
   }
 )
