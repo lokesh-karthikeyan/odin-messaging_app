@@ -35,7 +35,7 @@ describe('SignUpForm Component', () => {
     expect(screen.getByLabelText(/Email Address:/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^Password:$/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Confirm Password:/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Sign Up/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Sign Up$/i })).toBeInTheDocument();
   })
 
   it('does not submit when inputs are invalid', async () => {

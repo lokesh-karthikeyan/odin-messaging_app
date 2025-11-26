@@ -34,12 +34,12 @@ describe('SignInForm Component', () => {
   it('renders Email field & Password field correctly', () => {
     expect(screen.getByLabelText(/Email Address:/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Password:/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Sign In/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Sign In$/i })).toBeInTheDocument();
   });
 
   it('does not submit when inputs are invalid', async () => {
     const user = userEvent.setup();
-    await user.click(screen.getByRole('button', { name: /Sign In/i }));
+    await user.click(screen.getByRole('button', { name: /^Sign In$/i }));
     expect(postMock).not.toHaveBeenCalled();
   });
 });
