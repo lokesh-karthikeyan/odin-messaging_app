@@ -1,4 +1,3 @@
-import { usePage } from '@inertiajs/react';
 import LoginLinks from '../../../../components/v1/accounts/LoginLinks/LoginLinks';
 import SignInForm from '../../../../components/v1/accounts/SignInForm/SignInForm';
 import styles from './SignIn.module.css';
