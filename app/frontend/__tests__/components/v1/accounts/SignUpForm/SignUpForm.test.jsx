@@ -27,7 +27,7 @@ vi.mock('@inertiajs/react', () => ({
 describe('SignUpForm Component', () => {
   beforeEach(() => {
     postMock = vi.fn();
-    data = { name: '', email_address: '', password: '', confirm_password: '' };
+    data = { full_name: '', email_address: '', password: '', password_confirmation: '' };
     render(<SignUpForm />);
   })
 

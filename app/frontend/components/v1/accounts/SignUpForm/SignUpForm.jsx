@@ -9,29 +9,29 @@ import GoogleSignIn from "../GoogleSignIn/GoogleSignIn";
 const SignUpForm = () => {
   const routes = useRoutes();
   const { data, setData, post, errors } = useForm({
-    name: '',
+    full_name: '',
     email_address: '',
     password: '',
-    confirm_password: ''
+    password_confirmation: ''
   })
   const handleFormSubmit = (event) => {
     event.preventDefault();
 
-    const isNameValid = validateName(data.name);
+    const isNameValid = validateName(data.full_name);
     const isEmailValid = validateEmail(data.email_address);
     const isPasswordValid = validatePassword(data.password);
-    const isConfirmPasswordValid = validateConfirmPassword(data.password, data.confirm_password)
+    const isConfirmPasswordValid = validateConfirmPassword(data.password, data.password_confirmation)
 
     if (!isNameValid || !isEmailValid || !isPasswordValid || !isConfirmPasswordValid) return;
 
-    post(routes.session());
+    post(routes.accounts());
   }
 
   return (
     <>
       <form onSubmit={handleFormSubmit} className={styles.form}>
-        <Field label='Full Name:' name='name' type='text'
-          placeholder='John Doe' value={data.name} setData={setData}
+        <Field label='Full Name:' name='full_name' type='text'
+          placeholder='John Doe' value={data.full_name} setData={setData}
           validate={validateName} patternMessage='Name should me more than one letter'
         />
 
@@ -46,8 +46,8 @@ const SignUpForm = () => {
           patternMessage='Password must be at least 8 characters, with atlest one uppercase, one number, and one symbol'
         />
 
-        <Field label='Confirm Password:' name='confirm_password' type='password'
-          placeholder='*******' value={data.confirm_password} setData={setData}
+        <Field label='Confirm Password:' name='password_confirmation' type='password'
+          placeholder='*******' value={data.password_confirmation} setData={setData}
           validate={(val) => validateConfirmPassword(data.password, val)}
           patternMessage='Password does not match'
         />
