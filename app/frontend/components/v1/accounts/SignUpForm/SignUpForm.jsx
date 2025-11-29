@@ -3,12 +3,13 @@ import Field from "../Field/Field";
 import styles from './SignUpForm.module.css';
 import useRoutes from "../../../../hooks/useRoutes";
 import FormErrors from "../FormErrors/FormErrors";
-import { validateEmail, validatePassword, validateConfirmPassword } from "../../../../utils/validators";
+import { validateName, validateEmail, validatePassword, validateConfirmPassword } from "../../../../utils/validators";
 import GoogleSignIn from "../GoogleSignIn/GoogleSignIn";
 
 const SignUpForm = () => {
   const routes = useRoutes();
   const { data, setData, post, errors } = useForm({
+    name: '',
     email_address: '',
     password: '',
     confirm_password: ''
@@ -16,11 +17,12 @@ const SignUpForm = () => {
   const handleFormSubmit = (event) => {
     event.preventDefault();
 
+    const isNameValid = validateName(data.name);
     const isEmailValid = validateEmail(data.email_address);
     const isPasswordValid = validatePassword(data.password);
     const isConfirmPasswordValid = validateConfirmPassword(data.password, data.confirm_password)
 
-    if (!isEmailValid || !isPasswordValid || !isConfirmPasswordValid) return;
+    if (!isNameValid || !isEmailValid || !isPasswordValid || !isConfirmPasswordValid) return;
 
     post(routes.session());
   }
@@ -28,6 +30,11 @@ const SignUpForm = () => {
   return (
     <>
       <form onSubmit={handleFormSubmit} className={styles.form}>
+        <Field label='Full Name:' name='name' type='text'
+          placeholder='John Doe' value={data.name} setData={setData}
+          validate={validateName} patternMessage='Name should me more than one letter'
+        />
+
         <Field label='Email Address:' name='email_address' type='email'
           placeholder='john@example.com' value={data.email_address} setData={setData}
           validate={validateEmail} patternMessage='Email Address should be in the format of "john@example.com"'
