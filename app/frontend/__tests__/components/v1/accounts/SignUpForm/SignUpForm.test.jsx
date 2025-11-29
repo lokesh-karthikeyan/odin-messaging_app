@@ -27,11 +27,12 @@ vi.mock('@inertiajs/react', () => ({
 describe('SignUpForm Component', () => {
   beforeEach(() => {
     postMock = vi.fn();
-    data = { email_address: '', password: '', confirm_password: '' };
+    data = { name: '', email_address: '', password: '', confirm_password: '' };
     render(<SignUpForm />);
   })
 
-  it('renders Email, Password, Confirm Password correctly', () => {
+  it('renders Name, Email, Password, Confirm Password correctly', () => {
+    expect(screen.getByLabelText(/Full Name:/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Email Address:/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^Password:$/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/Confirm Password:/i)).toBeInTheDocument();
