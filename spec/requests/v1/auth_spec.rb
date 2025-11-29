@@ -3,14 +3,14 @@ require 'rails_helper'
 RSpec.describe "V1::Auths", type: :request do
   describe "GET /callback" do
     it "returns http success" do
-      get "/v1/auth/callback"
+      get callback_path
       expect(response).to have_http_status(:success)
     end
   end
 
-  describe "GET /google" do
+  describe "POST /google" do
     it "returns http success" do
-      get "/v1/auth/google"
+      post google_auth_path
       expect(response).to have_http_status(:success)
     end
   end
