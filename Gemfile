@@ -63,3 +63,5 @@ gem "vite_rails", "~> 3.0"
 gem "oj_serializers"
 
 gem "openid_connect"
+
+gem "dotenv-rails", groups: [:development, :test]
