@@ -1,9 +1,11 @@
 import styles from './GoogleSignIn.module.css';
-import { userManager } from '../../../../services/authService';
+import useRoutes from '../../../../hooks/useRoutes';
 
 const GoogleSignIn = () => {
+  const routes = useRoutes();
+
   const handleLogin = () => {
-    userManager.signinRedirect();
+    window.location.href = routes.googleStart();
   }
 
   return (
