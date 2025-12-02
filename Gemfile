@@ -49,6 +49,8 @@ group :development, :test do
 
   # Testing framework
   gem "rspec-rails"
+
+  gem "faker"
 end
 
 group :development do
