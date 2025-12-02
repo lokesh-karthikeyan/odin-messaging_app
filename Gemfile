@@ -67,3 +67,5 @@ gem "oj_serializers"
 gem "openid_connect"
 
 gem "dotenv-rails", groups: [:development, :test]
+
+gem "letter_avatar"
