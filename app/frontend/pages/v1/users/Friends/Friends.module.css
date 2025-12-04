@@ -1,0 +1,15 @@
+.container {
+  display: grid;
+  gap: 2em;
+}
+
+.container:has(.noFriends){
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.noFriends {
+  text-align: center;
+}
