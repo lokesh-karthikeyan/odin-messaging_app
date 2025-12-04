@@ -68,4 +68,4 @@ gem "openid_connect"
 
 gem "dotenv-rails", groups: [:development, :test]
 
-gem "letter_avatar"
+gem "monogram", "~> 1.0"
