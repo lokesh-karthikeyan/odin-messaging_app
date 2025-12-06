@@ -13,3 +13,8 @@
 .noFriends {
   text-align: center;
 }
+
+button.failed {
+  cursor: not-allowed;
+  background: var(--incorrect);
+}
