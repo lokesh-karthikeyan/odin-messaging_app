@@ -13,3 +13,8 @@
 .noAccounts {
   text-align: center;
 }
+
+.container .failed {
+  background: var(--incorrect);
+  cursor: not-allowed;
+}
