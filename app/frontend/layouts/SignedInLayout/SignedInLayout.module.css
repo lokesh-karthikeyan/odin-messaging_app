@@ -15,6 +15,10 @@
   border-left: none;
   border-right: none;
   border-top: none;
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--bg-primary);
 }
 
 .header a {
