@@ -13,3 +13,15 @@
 .noAccounts {
   text-align: center;
 }
+
+button.reject {
+  background: var(--incorrect);
+}
+
+button.accept.failed {
+  background: var(--incorrect);
+}
+
+button.reject.failed {
+  background: var(--inactive);
+}
