@@ -8,7 +8,10 @@ import styles from './PeopleLayout.module.css';
 const PeopleLayout = ({ children }) => {
   const routes = useRoutes();
   const { url } = usePage();
-  const isOnAllPeoplePage = url.startsWith(routes.allPeople()) ? styles.active : ''
+  const isOnAllPeoplePage = url.startsWith(routes.allPeople()) ? styles.active : '';
+  const isOnFriendsPage = url.startsWith(routes.friends()) ? styles.active : '';
+  const isOnSentRequestPage = url.startsWith(routes.sentRequests()) ? styles.active : '';
+  const isOnReceivedRequestPage = url.startsWith(routes.receivedRequests()) ? styles.active : '';
 
   return (
     <div className={styles.container}>
@@ -16,17 +19,17 @@ const PeopleLayout = ({ children }) => {
         <Link href={routes.allPeople()} className={isOnAllPeoplePage} data-tooltip='All People'>
           <IoPersonAddSharp />
         </Link>
-        <Link href={routes.conversationsDirect()} className='' data-tooltip='Friends'>
+        <Link href={routes.friends()} className={isOnFriendsPage} data-tooltip='Friends'>
           <GiThreeFriends />
         </Link>
-        <Link href="#" className='' data-tooltip='Sent Requests'>
+        <Link href={routes.sentRequests()} className={isOnSentRequestPage} data-tooltip='Sent Requests'>
           <RiUserShared2Fill />
         </Link>
-        <Link href="#" className='' data-tooltip='Received Requests'>
+        <Link href={routes.receivedRequests()} className={isOnReceivedRequestPage} data-tooltip='Received Requests'>
           <RiUserReceived2Fill />
         </Link>
       </div>
-      <div className={styles.main}>{children}</div>
+      <div className={`${styles.main} custom-scroll-bar`}>{children}</div>
     </div>
   )
 }

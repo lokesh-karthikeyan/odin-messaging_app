@@ -1,7 +1,7 @@
 .container {
   max-width: 1000px;
   margin: 0 auto;
-  min-height: 100svh;
+  min-height: 90svh;
   border-top: none;
   border-bottom: none;
   position: relative;
@@ -12,8 +12,6 @@
   grid-template-columns: repeat(4, 1fr);
   place-items: center;
   border: double 0.2em var(--inactive);
-  border-left: none;
-  border-right: none;
   border-bottom: none;
   position: fixed;
   bottom: 0;
@@ -21,6 +19,8 @@
   transform: translateX(-50%);
   max-width: 1000px;
   width: 100%;
+  z-index: 2;
+  background: var(--bg-primary);
 }
 
 .header a {
@@ -75,4 +75,10 @@
 
 .header a:hover::after {
   opacity: 1;
+}
+
+.main {
+  max-height: 90vh;
+  overflow: auto;
+  padding-block: 2em;
 }
