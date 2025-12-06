@@ -13,3 +13,12 @@
 .noAccounts {
   text-align: center;
 }
+
+button.inactive {
+  background: var(--inactive);
+  cursor: not-allowed;
+}
+
+button.incorrect {
+  background: var(--incorrect);
+}
