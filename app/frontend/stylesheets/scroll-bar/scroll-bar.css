@@ -1,0 +1,14 @@
+.custom-scroll-bar::-webkit-scrollbar {
+  width: 0.3em;
+}
+
+.custom-scroll-bar::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.custom-scroll-bar::-webkit-scrollbar-thumb {
+  outline: 0.1em solid var(--accent);
+  background-color: var(--accent);
+  border-radius: 0.5em;
+  cursor: pointer;
+}
