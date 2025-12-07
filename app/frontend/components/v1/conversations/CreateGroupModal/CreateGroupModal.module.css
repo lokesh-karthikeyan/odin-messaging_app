@@ -1,0 +1,92 @@
+.overlay {
+  background: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(0.2em);
+}
+
+.modal {
+  background: var(--bg-primary);
+  padding: 2em;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  border: double 0.2em var(--inactive);
+}
+
+.closeBtn {
+  position: absolute;
+  top: 0.5em;
+  right: 0.5em;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--inactive);
+  transition: color 0.2s ease;
+}
+
+.closeBtn:hover {
+  color: var(--accent);
+}
+
+.title {
+  margin-top: 0;
+  margin-bottom: 1em;
+  font-size: var(--fs-xl);
+  font-weight: bold;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.error {
+  color: red;
+  font-size: 0.85rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1em;
+  margin-top: 1em;
+}
+
+.submitBtn {
+  background: var(--btn-primary);
+  color: var(--bg-primary);
+  font-weight: bold;
+  border: none;
+  padding: 0.5em 1.25em;
+  border-radius: 0.4em;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.submitBtn:hover {
+  background: #0056b3;
+}
+
+.cancelBtn {
+  background: var(--inactive);
+  color: var(--bg-primary);
+  border: none;
+  font-weight: bold;
+  padding: 0.5em 1.25em;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cancelBtn:hover {
+  background: #aaa;
+}
