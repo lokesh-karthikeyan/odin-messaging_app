@@ -1,0 +1,84 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  min-height: 90svh;
+  border-top: none;
+  border-bottom: none;
+  position: relative;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+  border: double 0.2em var(--inactive);
+  border-bottom: none;
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 1000px;
+  width: 100%;
+  z-index: 2;
+  background: var(--bg-primary);
+}
+
+.header a {
+  font-size: clamp(var(--fs-m), calc(0.5vw + var(--fs-l)), var(--fs-3xl));
+  font-weight: bold;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5em;
+  transition: box-shadow 0.4s ease-in-out;
+  position: relative;
+}
+
+.header a:nth-child(2),
+.header a:nth-child(3) {
+  border: double 0.2em var(--inactive);
+  border-top: none;
+  border-bottom: none;
+}
+
+.header a:nth-child(3) {
+  border-left: none;
+}
+
+.active {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+.header a:hover {
+  box-shadow: inset 0 0 0 0.1em var(--accent);
+}
+
+.header a::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: -2.5em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: var(--bg-primary);
+  padding: 0.25em 0.5rem;
+  border-radius: 0.2em;
+  border: double 0.2em var(--inactive);
+  font-size: var(--fs-s);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.header a:hover::after {
+  opacity: 1;
+}
+
+.main {
+  max-height: 90vh;
+  overflow: auto;
+  padding-block: 2em;
+}
