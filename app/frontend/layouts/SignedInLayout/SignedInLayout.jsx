@@ -11,7 +11,7 @@ const SignedInLayout = ({ children }) => {
     url.startsWith(routes.conversationsDirect()) || url === routes.root()
     ? styles.active
     : ''
-  const isOnSettingsPage = ''
+  const isOnSettingsPage = url.startsWith(routes.profileSettings()) ? styles.active : '';
 
   return (
     <div className={styles.container}>
@@ -22,7 +22,7 @@ const SignedInLayout = ({ children }) => {
         <Link href={routes.conversationsDirect()} className={isOnConversationsPage} data-tooltip='Conversations'>
           <HiMiniChatBubbleLeftRight />
         </Link>
-        <Link href="#" className={isOnSettingsPage} data-tooltip='Settings'>
+        <Link href={routes.profileSettings()} className={isOnSettingsPage} data-tooltip='Settings'>
           <HiMiniCog />
         </Link>
       </div>
