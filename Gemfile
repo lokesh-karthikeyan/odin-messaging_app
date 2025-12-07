@@ -69,3 +69,5 @@ gem "openid_connect"
 gem "dotenv-rails", groups: [:development, :test]
 
 gem "monogram", "~> 1.0"
+
+gem 'active_storage_validations'
