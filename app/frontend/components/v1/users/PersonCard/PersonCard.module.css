@@ -33,7 +33,8 @@
   }
 }
 
-.btnContainer button {
+.btnContainer button,
+.btnContainer a {
   background: var(--btn-primary);
   color: var(--bg-primary);
   font-weight: bolder;

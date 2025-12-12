@@ -15,7 +15,13 @@ const Friends = () => {
       {friends && friends.length > 0 ? (
         friends.map((friend) => (
           <PersonCard key={friend.id} person={friend}>
-            <Link href={routes.root()} className={styles.messageButton}><IoSend /></Link>
+            <Link
+              href={routes.createDirectChat()}
+              className={styles.messageButton}
+              method="post"
+              data={{ friend_id: friend.id }}
+              as="button"
+            ><IoSend /></Link>
           </PersonCard>
         ))
       ) : (
