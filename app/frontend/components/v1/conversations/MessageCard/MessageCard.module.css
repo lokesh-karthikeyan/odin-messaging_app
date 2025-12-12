@@ -1,0 +1,55 @@
+.card {
+  margin-inline: 1.2em;
+  background: var(--bg-secondary);
+  padding: 1.2em;
+  border-radius: 0.5em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1em;
+
+  @media (max-width: 400px) {
+    justify-content: center;
+  }
+}
+
+.imageContainer img {
+  width: 5em;
+}
+
+.infoContainer {
+  flex: 1;
+}
+
+.btnContainer {
+  margin-left: auto;
+  display: flex;
+  gap: 0.5em;
+
+  @media (max-width: 500px) {
+    margin-left: unset;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.btnContainer button,
+.btnContainer a {
+  background: var(--btn-primary);
+  color: var(--bg-primary);
+  font-weight: bolder;
+  border-radius: 0.4em;
+  padding: 0.5em 1.5em;
+  cursor: pointer;
+
+  @media (max-width: 500px) {
+    width: 100%;
+  }
+}
+
+.lastMessageInfo {
+  display: flex;
+  justify-content: space-between;
+  color: whitesmoke;
+  font-style: italic;
+}
