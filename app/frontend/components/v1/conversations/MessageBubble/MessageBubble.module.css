@@ -1,0 +1,57 @@
+.bubbleRow {
+  display: flex;
+  align-items: flex-end;
+  margin: 0.5rem 0;
+}
+
+.currentUser {
+  flex-direction: row-reverse;
+  text-align: right;
+  align-items: center;
+}
+
+.otherUser {
+  flex-direction: row;
+  text-align: left;
+  align-items: center;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin: 0 0.5rem;
+}
+
+.bubble {
+  max-width: 70%;
+  padding: 0.4rem 0.75rem;
+  border-radius: 12px;
+}
+
+.otherUser .bubble {
+  background: var(--bg-secondary);
+}
+
+.currentUser .bubble {
+  background-color: var(--accent);
+  color: var(--bg-primary);
+}
+
+.images img {
+  max-width: 120px;
+  border-radius: 6px;
+  margin-top: 0.25rem;
+}
+
+.time {
+  font-size: 0.7rem;
+  color: #888;
+  margin-top: 0.25rem;
+  text-align: right;
+  padding-inline: 1em;
+}
+
+.otherUser.time {
+  text-align: left;
+}
