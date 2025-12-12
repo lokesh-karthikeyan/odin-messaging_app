@@ -45,4 +45,9 @@ button {
   background: transparent;
   border: none;
   outline: none;
+  cursor: pointer;
+}
+
+.main:has(.groupList) {
+  padding-top: 0;
 }
