@@ -1,5 +1,10 @@
+.custom-scroll-bar {
+  overflow: auto;
+}
+
 .custom-scroll-bar::-webkit-scrollbar {
   width: 0.3em;
+  height: 0.3em;
 }
 
 .custom-scroll-bar::-webkit-scrollbar-track {
