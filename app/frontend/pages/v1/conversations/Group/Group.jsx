@@ -5,10 +5,13 @@ import CreateGroupModal from "../../../../components/v1/conversations/CreateGrou
 import styles from "./Group.module.css";
 import { Link, usePage } from "@inertiajs/react";
 import { MdAddBox } from "react-icons/md";
+import useRoutes from "../../../../hooks/useRoutes";
+import MessageCard from "../../../../components/v1/conversations/MessageCard/MessageCard";
 
 const Group = () => {
   const { conversations, friends } = usePage().props;
   const [showModal, setShowModal] = useState(false);
+  const routes = useRoutes();
 
   return (
     <div className={styles.container}>
@@ -21,9 +24,18 @@ const Group = () => {
           <MdAddBox />
         </button>
 
-        {conversations.map((conv) => (
-          <Link key={conv.id} className={styles.groupItem}>{conv.name}</Link>
-        ))}
+        {conversations.map((conv) => {
+          const participantNames = conv.users.map((u) => u.full_name).join(", ");
+
+          return (
+            <Link
+              key={conv.id}
+              className={styles.groupItem}
+              data-tooltip={participantNames}
+              href={routes.conversation({ id: conv.id })}
+            >{conv.name}</Link>
+          )
+        })}
       </div>
 
       <CreateGroupModal
@@ -31,6 +43,24 @@ const Group = () => {
         onClose={() => setShowModal(false)}
         friends={friends}
       />
+
+      <div className={styles.chatList}>
+        {conversations.length > 0 ? (
+          conversations
+            .filter((conv) => conv.last_message)
+            .map((conv) => (
+              <Link
+                key={conv.id}
+                href={routes.conversation({ id: conv.id })}
+                className={styles.cardLink}
+              >
+                <MessageCard conversation={conv} />
+              </Link>
+            ))
+        ) : (
+          <h2 className={styles.noConversations}>No group conversations yet 🫠</h2>
+        )}
+      </div>
     </div>
   );
 };

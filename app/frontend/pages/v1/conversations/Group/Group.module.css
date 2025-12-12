@@ -71,3 +71,36 @@
   font-weight: bold;
   transition: box-shadow 0.4s ease-in-out;
 }
+
+.chatList {
+  display: grid;
+  gap: 2em;
+  padding-top: 2em;
+}
+
+.groupItem {
+  position: relative;
+}
+
+.groupItem::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: 0.3em;
+  left: 0;
+  transform: translateX(100%);
+  background: var(--bg-primary);
+  color: var(--fg-primary);
+  padding: 0.25em 0.5rem;
+  border-radius: 0.2em;
+  border: double 0.2em var(--accent);
+  font-size: var(--fs-s);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+  z-index: 2;
+}
+
+.groupItem:hover::after {
+  opacity: 1;
+}
