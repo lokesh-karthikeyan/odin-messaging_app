@@ -1,0 +1,156 @@
+.overlay {
+  background: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(0.2em);
+}
+
+.modal {
+  background: var(--bg-primary);
+  border-radius: 8px;
+  max-width: 950px;
+  min-height: 80vh;
+  max-height: 80vh;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  border: double 0.2em var(--inactive);
+  display: flex;
+  flex-direction: column;
+}
+
+.closeBtn {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--inactive);
+  transition: color 0.2s ease;
+  text-align: left;
+}
+
+.closeBtn:hover {
+  color: var(--accent);
+}
+
+.title {
+  margin-top: 0;
+  font-size: var(--fs-xl);
+  font-weight: bold;
+  text-align: center;
+  flex-grow: 1;
+}
+
+.form {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  padding: 1em;
+}
+
+.textarea {
+  flex: 1;
+  resize: none;
+  padding-inline: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid var(--inactive);
+  font-size: 1rem;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.fileInputHidden {
+  display: none;
+}
+
+.attachBtn {
+  cursor: pointer;
+  font-size: 1.5rem;
+  color: var(--inactive);
+}
+
+.fileInput {
+  border: none;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.error {
+  color: red;
+  font-size: 0.85rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1em;
+  margin-top: 1em;
+}
+
+.submitBtn {
+  background: var(--btn-primary);
+  color: var(--bg-primary);
+  font-weight: bold;
+  border: none;
+  padding: 0.5em 1.25em;
+  border-radius: 0.4em;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.submitBtn:hover {
+  background: #0056b3;
+}
+
+.cancelBtn {
+  background: var(--inactive);
+  color: var(--bg-primary);
+  border: none;
+  font-weight: bold;
+  padding: 0.5em 1.25em;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cancelBtn:hover {
+  background: #aaa;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  border: double 0.2em var(--inactive);
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  padding: 1em;
+}
+
+.messages {
+  flex-grow: 1;
+}
+
+.previewContainer {
+  display: flex;
+  gap: 0.5em;
+  padding-inline: 1em;
+}
+
+.previewItem {
+  border-radius: 0.5em;
+  overflow: hidden;
+  border: 1px solid var(--accent);
+  background: var(--bg-secondary);
+  padding: 0.2em 0.5em;
+}
+
+.formErrors {
+  padding: 1em;
+  padding-bottom: 0;
+  color: var(--incorrect);
+}
