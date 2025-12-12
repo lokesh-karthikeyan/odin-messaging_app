@@ -6,12 +6,16 @@ import styles from './SignedInLayout.module.css';
 const SignedInLayout = ({ children }) => {
   const routes = useRoutes();
   const { url } = usePage();
-  const isOnPeoplePage = url.startsWith(routes.allPeople()) ? styles.active : ''
-  const isOnConversationsPage =
-    url.startsWith(routes.conversationsDirect()) || url === routes.root()
-    ? styles.active
-    : ''
-  const isOnSettingsPage = url.startsWith(routes.profileSettings()) ? styles.active : '';
+  const { conversation } = usePage().props;
+  const peopleTabRoutes = [ routes.allPeople(), routes.friends(), routes.sentRequests(), routes.receivedRequests() ];
+  const conversationTabRoutes = [
+    routes.root(), routes.conversationFriends(), routes.conversationsDirect(),
+    routes.groupConversation(), conversation ? routes.conversation({ id: conversation.id }) : null
+  ].filter(Boolean);
+  const settingsTabRoutes = [ routes.profileSettings() ]
+  const isOnPeoplePage = peopleTabRoutes.includes(url) ? styles.active : ''
+  const isOnConversationsPage = conversationTabRoutes.includes(url) ? styles.active : ''
+  const isOnSettingsPage = settingsTabRoutes.includes(url) ? styles.active : '';
 
   return (
     <div className={styles.container}>

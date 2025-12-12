@@ -8,12 +8,28 @@ import useRoutes from "../../hooks/useRoutes";
 const ConversationLayout = ({ children }) => {
   const routes = useRoutes();
   const { url } = usePage();
-  const isOnFriendsPage = url.startsWith(routes.conversationFriends()) ? styles.active : '';
-  const isOnDirectMessagePage =
-    url.startsWith(routes.conversationsDirect()) || url === routes.root()
-      ? styles.active
-      : ''
-  const isOnGroupPage = url.startsWith(routes.groupConversation()) ? styles.active : '';
+  const { conversation } = usePage().props
+  const conversationType = conversation?.conversation_type || '';
+
+  const directConversationRoutes = [
+    conversationType === 'direct' && conversation
+      ? routes.conversation({ id: conversation.id })
+      : null
+  ].filter(Boolean);
+
+  const groupConversationRoutes = [
+    conversationType === 'group_chat' && conversation
+      ? routes.conversation({ id: conversation.id })
+      : null
+  ].filter(Boolean);
+
+  const friendsRoutes = [routes.conversationFriends()];
+  const directMessageRoutes = [routes.conversationsDirect(), routes.root(), ...directConversationRoutes];
+  const groupRoutes = [routes.groupConversation(), ...groupConversationRoutes];
+
+  const isOnFriendsPage = friendsRoutes.some((r) => url.startsWith(r)) ? styles.active : '';
+  const isOnDirectMessagePage = directMessageRoutes.includes(url) ? styles.active : '';
+  const isOnGroupPage = groupRoutes.includes(url) ? styles.active : '';
 
   return (
     <div className={styles.container}>
