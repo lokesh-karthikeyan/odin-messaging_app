@@ -1,24 +1,15 @@
-# README
+# The Odin Project - Messaging App
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A simple messaging app built with **Rails** and **React (via Inertia.js)**.
 
-Things you may want to cover:
+## Features
+- User authentication
+- Send, accept, reject, and unfriend requests
+- Real‑time chat with friends (DM & Group chat)
+- Share images in chat
+- Online/offline presence indicator
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## Tech Stack
+- **Backend**: Ruby on Rails
+- **Frontend**: React + Inertia.js
+- **Database**: PostgreSQL
