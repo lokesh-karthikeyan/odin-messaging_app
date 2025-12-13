@@ -5,16 +5,20 @@ import styles from './Friends.module.css';
 import useRoutes from "../../../../hooks/useRoutes";
 import ConversationLayout from "../../../../layouts/ConversationLayout/ConversationLayout";
 import { IoSend } from "react-icons/io5";
+import UserStatusDot from "../../../../components/v1/users/UserStatusDot/UserStatusDot";
+import usePresenceChannel from "../../../../hooks/usePresenceChannel";
 
 const Friends = () => {
   const { friends } = usePage().props;
   const routes = useRoutes();
+  const isOnline = (id) => usePresenceChannel(id);
 
   return (
     <div className={styles.container}>
       {friends && friends.length > 0 ? (
         friends.map((friend) => (
           <PersonCard key={friend.id} person={friend}>
+            <UserStatusDot online={isOnline(friend.id)} />
             <Link
               href={routes.createDirectChat()}
               className={styles.messageButton}

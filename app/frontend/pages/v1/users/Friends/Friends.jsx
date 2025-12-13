@@ -5,12 +5,15 @@ import PersonCard from "../../../../components/v1/users/PersonCard/PersonCard";
 import styles from './Friends.module.css';
 import { useState } from "react";
 import useRoutes from "../../../../hooks/useRoutes";
+import UserStatusDot from "../../../../components/v1/users/UserStatusDot/UserStatusDot";
+import usePresenceChannel from "../../../../hooks/usePresenceChannel";
 
 const Friends = () => {
   const { friends: initialFriends } = usePage().props;
   const routes = useRoutes();
   const [friends, setFriends] = useState(initialFriends);
   const [failedIds, setFailedIds] = useState([]);
+  const isOnline = (id) => usePresenceChannel(id);
 
   const handleUnfriend = (id) => {
     const url = routes.unfriend({ id });
@@ -42,13 +45,16 @@ const Friends = () => {
             {(() => {
               const { label, className, disabled } = getUnfriendButtonState(friend.id);
               return (
-                <button
-                  onClick={() => handleUnfriend(friend.id)}
-                  className={className}
-                  disabled={disabled}
-                >
-                  {label}
-                </button>
+                <>
+                  <UserStatusDot online={isOnline(friend.id)} />
+                  <button
+                    onClick={() => handleUnfriend(friend.id)}
+                    className={className}
+                    disabled={disabled}
+                  >
+                    {label}
+                  </button>
+                </>
               );
             })()}
           </PersonCard>
