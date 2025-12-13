@@ -1,0 +1,10 @@
+.container:has(.noConversations){
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.noConversations {
+  text-align: center;
+}

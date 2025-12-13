@@ -104,3 +104,14 @@
 .groupItem:hover::after {
   opacity: 1;
 }
+
+.chatList:has(.noConversations){
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.noConversations {
+  text-align: center;
+}
