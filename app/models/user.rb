@@ -54,6 +54,10 @@ class User < ApplicationRecord
     where(id: user.received_requests.pending.select(:sender_id)) if user.present?
   end
 
+  def online?
+    Rails.cache.read("user:#{id}:connections").to_i > 0
+  end
+
   private
 
   def create_user_profile
