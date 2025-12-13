@@ -7,3 +7,11 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+50.times do
+  User.create!(
+    full_name:     Faker::Name.name,
+    email_address: Faker::Internet.unique.email,
+    password:      'Test@123'
+  )
+end
